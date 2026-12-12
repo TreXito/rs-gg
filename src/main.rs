@@ -5,36 +5,47 @@ use rand::prelude::*;
 
 fn main()
 {
-	println!("Guess the number!");
-	let secret_number = rand::rng().random_range(1..=10);
+	let mut i = 0;
+	let mut secret_numbers = [0; 3]; // todo make 3 turn guessing game
 
 	loop
 	{
-		println!("Please input your guess.");
+		println!("Guess the current number!");
+		secret_numbers[i] = rand::rng().random_range(1..=10);
 
-		let mut guess = String::new();
-		io::stdin()
-			.read_line(&mut guess)
-			.expect("Failed to read line.");
-			println!();
-
-		let guess: u32 = match guess.trim().parse()
+		loop
 		{
-			Ok(num) => num,
-			Err(_) => continue,
-		};
+			println!("Please input your guess.");
 
-		println!("You guessed: {guess}");
+			let mut guess = String::new();
+			io::stdin()
+				.read_line(&mut guess)
+				.expect("Failed to read line.");
+				println!();
 
-		match guess.cmp(&secret_number)
-		{
-			Ordering::Less => println!("Too little!\n"),
-			Ordering::Equal => 
+			let guess: u32 = match guess.trim().parse()
 			{
-				println!("You win!");
-				break;
+				Ok(num) => num,
+				Err(_) => continue,
+			};
+
+			println!("You guessed: {guess}");
+
+			match guess.cmp(&secret_numbers[i])
+			{
+				Ordering::Less => println!("Too little!\n"),
+				Ordering::Equal => 
+				{
+					println!("You win!");
+					i+= 1;
+					break;
+				}
+				Ordering::Greater => println!("Too much!\n"),
 			}
-			Ordering::Greater => println!("Too much!\n"),
 		}
+	if i == 3
+	{
+		break;
+	}
 	}
 }
